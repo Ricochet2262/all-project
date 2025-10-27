@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>姚然然 - 网页作品集</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- 引入字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 重置和基础样式 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* 导航栏  */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2563eb;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #2563eb;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #2563eb;
+            transition: width 0.3s;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* 英雄区域 */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+
+        /* 项目预览切换 */
+        .projects-preview {
+            position: relative;
+            margin: 4rem 0;
+        }
+
+        .preview-container {
+            position: relative;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            min-height: 600px;
+        }
+
+        .preview-content {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .preview-item {
+            min-width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-image-container {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .preview-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .preview-image:hover {
+            transform: scale(1.05);
+        }
+
+        .preview-info {
+            padding: 3rem;
+            flex: 1;
+        }
+
+        .preview-info h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+
+        .preview-info > p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+            color: #6b7280;
+        }
+
+        /* 技术标签 */
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .tech-tag {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        /* 功能特性 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            color: #6b7280;
+        }
+
+        .feature::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        /* 导航控制 */
+        .preview-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 2rem;
+            padding: 0 3rem 3rem;
+        }
+
+        .nav-btn {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.3);
+        }
+
+        .preview-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .dot.active {
+            background: #2563eb;
+            transform: scale(1.3);
+        }
+
+        .project-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .btn.demo::before {
+            content: '🚀';
+        }
+
+        .btn.code::before {
+            content: '💻';
+        }
+
+        /* 图片放大模态框 */
+        .image-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+            animation: zoomIn 0.3s ease;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 12px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.4);
+        }
+
+        .close-btn {
+            position: absolute;
+            top: -60px;
+            right: 0;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        .image-caption {
+            color: white;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* 动画效果 */
+        @keyframes zoomIn {
+            from {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .preview-item {
+            animation: slideIn 0.5s ease;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .preview-container {
+                min-height: 500px;
+                border-radius: 15px;
+            }
+
+            .preview-image-container {
+                height: 250px;
+            }
+
+            .preview-info {
+                padding: 2rem;
+            }
+
+            .preview-info h3 {
+                font-size: 1.5rem;
+            }
+
+            .preview-nav {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 0 2rem 2rem;
+            }
+
+            .nav-btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .project-links {
+                flex-direction: column;
+            }
+
+            .btn {
+                justify-content: center;
+            }
+        }
+
+        /* 其他部分样式 */
+        .about, .skills, .contact {
+            padding: 5rem 0;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-list span {
+            background: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .contact-form button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #1d4ed8;
+        }
+
+        .footer {
+            background: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 - 保持原样式 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">姚然然</div>
+            <ul class="nav-menu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于</a></li>
+                <li><a href="#projects">项目</a></li>
+                <li><a href="#skills">技能</a></li>
+                <li><a href="#contact">联系</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>前端开发者 & UI设计师</h1>
+            <p>创造美观、响应式、用户友好的网页体验</p>
+            <button class="cta-button" onclick="scrollToProjects()">查看我的作品</button>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>关于我</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>我是一名充满热情的前端开发者，专注于创建现代化的网页应用。拥有扎实的HTML、CSS、JavaScript基础，学习使用Vue.js框架，致力于打造优秀的用户体验。</p>
+                    <p>热衷于学习新技术，注重代码质量和用户体验，能够独立完成从前端基础开发工作。</p>
+                </div>
+                <div class="about-image">
+                    <!-- 可以添加个人照片 -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目展示 - 大型切换预览 -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2>我的项目</h2>
+            
+            <div class="projects-preview">
+                <div class="preview-container">
+                    <div class="preview-content" id="previewContent">
+                        <!-- 项目1 -->
+                        <div class="preview-item">
+                            <div class="preview-image-container">
+                                <img src="./img/taobao.png" alt="淘宝风格电商SPA项目" class="preview-image" onclick="openImageModal('./img/taobao.png', '淘宝风格电商SPA项目')">
+                            </div>
+                            <div class="preview-info">
+                                <h3>淘宝风格电商SPA项目</h3>
+                                <p>一个高仿淘宝UI的纯前端单页面应用，完整复刻淘宝核心布局与交互体验，使用Vue 3开发。展示了现代前端开发能力，包括组件化开发、状态管理、用户体验优化等核心技能。</p>
+                                
+                                <div class="tech-tags">
+                                    <span class="tech-tag">Vue 3</span>
+                                    <span class="tech-tag">Composition API</span>
+                                    <span class="tech-tag">CSS3</span>
+                                    <span class="tech-tag">JavaScript</span>
+                                    <span class="tech-tag">响应式设计</span>
+                                    <span class="tech-tag">前端工程化</span>
+                                </div>
+
+                                <div class="features">
+                                    <div class="feature">8大商品分类动态切换</div>
+                                    <div class="feature">智能搜索与实时建议</div>
+                                    <div class="feature">无限滚动加载更多</div>
+                                    <div class="feature">轮播图自动切换</div>
+                                    <div class="feature">淘宝经典UI还原</div>
+                                    <div class="feature">移动端完美适配</div>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="https://68ff84f629b2974c7c141c80--tangerine-kataifi-7e1494.netlify.app/" class="btn demo" target="_blank">在线演示</a>
+                                    <a href="https://jihulab.com/ricochet2262-group/by-buy-bye" class="btn code" target="_blank">源代码</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 项目2 -->
+                        <div class="preview-item">
+                            <div class="preview-image-container">
+                                <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="个人博客系统" class="preview-image" onclick="openImageModal('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80', '个人博客系统')">
+                            </div>
+                            <div class="preview-info">
+                                <h3>个人博客系统</h3>
+                                <p>基于Vue 3和Node.js开发的现代化个人博客系统，支持Markdown编辑、文章分类、评论系统等功能。提供完整的后台管理界面和优秀的阅读体验。</p>
+                                
+                                <div class="tech-tags">
+                                    <span class="tech-tag">Vue 3</span>
+                                    <span class="tech-tag">Node.js</span>
+                                    <span class="tech-tag">MongoDB</span>
+                                    <span class="tech-tag">Express</span>
+                                    <span class="tech-tag">Markdown</span>
+                                    <span class="tech-tag">JWT认证</span>
+                                </div>
+
+                                <div class="features">
+                                    <div class="feature">Markdown实时预览编辑</div>
+                                    <div class="feature">文章分类与标签系统</div>
+                                    <div class="feature">用户评论与回复</div>
+                                    <div class="feature">SEO优化配置</div>
+                                    <div class="feature">响应式设计</div>
+                                    <div class="feature">后台管理系统</div>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="#" class="btn demo" target="_blank">在线演示</a>
+                                    <a href="#" class="btn code" target="_blank">源代码</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 项目3 -->
+                        <div class="preview-item">
+                            <div class="preview-image-container">
+                                <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="任务管理应用" class="preview-image" onclick="openImageModal('https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80', '任务管理应用')">
+                            </div>
+                            <div class="preview-info">
+                                <h3>任务管理应用</h3>
+                                <p>现代化的任务管理工具，支持看板视图、拖拽排序、团队协作、时间追踪等功能。采用React和TypeScript开发，确保代码质量和开发效率。</p>
+                                
+                                <div class="tech-tags">
+                                    <span class="tech-tag">React</span>
+                                    <span class="tech-tag">TypeScript</span>
+                                    <span class="tech-tag">Redux Toolkit</span>
+                                    <span class="tech-tag">Firebase</span>
+                                    <span class="tech-tag">拖拽API</span>
+                                    <span class="tech-tag">PWA</span>
+                                </div>
+
+                                <div class="features">
+                                    <div class="feature">看板式任务管理</div>
+                                    <div class="feature">拖拽排序功能</div>
+                                    <div class="feature">实时团队协作</div>
+                                    <div class="feature">时间追踪统计</div>
+                                    <div class="feature">数据可视化</div>
+                                    <div class="feature">离线支持(PWA)</div>
+                                </div>
+
+                                <div class="project-links">
+                                    <a href="#" class="btn demo" target="_blank">在线演示</a>
+                                    <a href="#" class="btn code" target="_blank">源代码</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 导航控制 -->
+                    <div class="preview-nav">
+                        <button class="nav-btn" id="prevBtn" onclick="changeProject(-1)">
+                            ← 上一个项目
+                        </button>
+                        
+                        <div class="preview-dots" id="previewDots">
+                            <!-- 导航点由JavaScript生成 -->
+                        </div>
+                        
+                        <button class="nav-btn" id="nextBtn" onclick="changeProject(1)">
+                            下一个项目 →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能部分 -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2>技术技能</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3>前端技术</h3>
+                    <div class="skill-list">
+                        <span>HTML5</span>
+                        <span>CSS3</span>
+                        <span>JavaScript</span>
+                        <span>Vue.js</span>
+                        <span>Git/GitHub</span>
+                    </div>
+                </div>
+                <div class="skill-category">
+                    <h3>开发工具</h3>
+                    <div class="skill-list">
+                        <span>VS Code</span>
+                        <span>Chrome DevTools</span>
+                        <span>Figma</span>
+                        <span>Postman</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>联系我</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <p>📧 2324281003@qq.com</p>
+                    <p>📱 +86 147-9273-8546</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 图片放大模态框 -->
+    <div class="image-modal" id="imageModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeImageModal()">&times;</span>
+            <img class="modal-image" id="modalImage" src="" alt="">
+            <div class="image-caption" id="modalCaption"></div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <p>&copy; 2025 姚然然. 保留所有权利.</p>
+    </footer>
+
+    <script>
+        // 项目预览功能
+        let currentProject = 0;
+        const totalProjects = document.querySelectorAll('.preview-item').length;
+
+        function initProjectPreview() {
+            updatePreviewDots();
+            updateNavButtons();
+        }
+
+        function changeProject(direction) {
+            currentProject += direction;
+            
+            // 循环切换
+            if (currentProject >= totalProjects) {
+                currentProject = 0;
+            } else if (currentProject < 0) {
+                currentProject = totalProjects - 1;
+            }
+            
+            updatePreviewPosition();
+            updatePreviewDots();
+            updateNavButtons();
+        }
+
+        function updatePreviewPosition() {
+            const previewContent = document.getElementById('previewContent');
+            previewContent.style.transform = `translateX(-${currentProject * 100}%)`;
+        }
+
+        function updatePreviewDots() {
+            const dotsContainer = document.getElementById('previewDots');
+            dotsContainer.innerHTML = '';
+            
+            for (let i = 0; i < totalProjects; i++) {
+                const dot = document.createElement('div');
+                dot.className = `dot ${i === currentProject ? 'active' : ''}`;
+                dot.onclick = () => goToProject(i);
+                dotsContainer.appendChild(dot);
+            }
+        }
+
+        function updateNavButtons() {
+            document.getElementById('prevBtn').disabled = totalProjects <= 1;
+            document.getElementById('nextBtn').disabled = totalProjects <= 1;
+        }
+
+        function goToProject(index) {
+            currentProject = index;
+            updatePreviewPosition();
+            updatePreviewDots();
+            updateNavButtons();
+        }
+
+        // 图片放大功能
+        function openImageModal(imageSrc, title) {
+            const modal = document.getElementById('imageModal');
+            const modalImage = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            
+            modalImage.src = imageSrc;
+            modalImage.alt = title;
+            modalCaption.textContent = title;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            document.addEventListener('keydown', handleKeydown);
+        }
+
+        function closeImageModal() {
+            const modal = document.getElementById('imageModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            document.removeEventListener('keydown', handleKeydown);
+        }
+
+        function handleKeydown(event) {
+            if (event.key === 'Escape') {
+                closeImageModal();
+            } else if (event.key === 'ArrowLeft') {
+                changeProject(-1);
+            } else if (event.key === 'ArrowRight') {
+                changeProject(1);
+            }
+        }
+
+        // 点击模态框背景关闭
+        document.getElementById('imageModal').addEventListener('click', function(event) {
+            if (event.target === this) {
+                closeImageModal();
+            }
+        });
+
+        // 滚动到项目区域
+        function scrollToProjects() {
+            document.getElementById('projects').scrollIntoView({ 
+                behavior: 'smooth' 
+            });
+        }
+
+        // 自动轮播（可选）
+        let autoPlayInterval;
+        function startAutoPlay() {
+            autoPlayInterval = setInterval(() => {
+                changeProject(1);
+            }, 6000); // 每6秒切换一次
+        }
+
+        function stopAutoPlay() {
+            clearInterval(autoPlayInterval);
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initProjectPreview();
+            // startAutoPlay(); // 如果需要自动轮播，取消注释这行
+            
+            // 鼠标悬停时暂停自动轮播
+            const previewContainer = document.querySelector('.preview-container');
+            previewContainer.addEventListener('mouseenter', stopAutoPlay);
+            previewContainer.addEventListener('mouseleave', startAutoPlay);
+        });
+    </script>
+</body>
+</html>
